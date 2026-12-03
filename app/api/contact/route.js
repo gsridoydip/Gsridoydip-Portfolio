@@ -14,15 +14,26 @@ export async function POST(request) {
       );
     }
 
-    console.log('New lead received:', { name, email, message });
-    return NextResponse.json(
-      { message: 'Success! I will contact you soon.' },
-      { status: 200 }
-    );
-  } catch {
-    return NextResponse.json(
-      { message: 'Error processing request' },
-      { status: 500 }
-    );
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        from: 'Portfolio <onboarding@resend.dev>',
+        to: 'ridoydip593@gmail.com',
+        reply_to: email,
+        subject: `New lead from ${name}`,
+        text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
+      }),
+    });
+
+    if (!res.ok) throw new Error(await res.text());
+
+    return NextResponse.json({ message: 'Success! I will contact you soon.' });
+  } catch (error) {
+    console.error(error);
+    return NextResponse.json({ message: 'Error processing request' }, { status: 500 });
   }
 }
