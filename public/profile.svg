@@ -1,0 +1,26 @@
+<svg width="480" height="600" viewBox="0 0 480 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#7e22ce" stop-opacity="0.55" />
+      <stop offset="55%" stop-color="#312e81" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#020617" stop-opacity="1" />
+    </radialGradient>
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f0abfc" />
+      <stop offset="50%" stop-color="#a855f7" />
+      <stop offset="100%" stop-color="#6366f1" />
+    </linearGradient>
+    <linearGradient id="silhouetteGrad" x1="240" y1="140" x2="240" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e9d5ff" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0.25" />
+    </linearGradient>
+  </defs>
+  <rect width="480" height="600" fill="#030712" />
+  <rect width="480" height="600" fill="url(#bgGlow)" />
+  <circle cx="240" cy="230" r="145" stroke="url(#ringGrad)" stroke-width="1.5" stroke-opacity="0.5" stroke-dasharray="6 6" />
+  <circle cx="240" cy="230" r="115" stroke="url(#ringGrad)" stroke-width="2" stroke-opacity="0.8" />
+  <circle cx="240" cy="195" r="56" fill="url(#silhouetteGrad)" />
+  <path d="M128 430C128 362 178 312 240 312C302 312 352 362 352 430V470H128V430Z" fill="url(#silhouetteGrad)" />
+  <text x="240" y="210" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="700" fill="#090d16" letter-spacing="2">GS</text>
+  <text x="240" y="520" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#e9d5ff" letter-spacing="4">GS RIDOYDIP</text>
+</svg>
