@@ -247,9 +247,10 @@ const workSamplePlaceholders = [
     tag: 'Design Showcase',
   },
   {
-    title: 'Dip Creation Facebook Page',
+    title: 'gsridoydip Facebook Page',
     subtitle: 'Social Media Presence & Content',
-    desc: 'Placeholder for the Dip Creation Facebook page — add preview thumbnail and live page URL here.',
+    desc: 'Social media content and updates from gsridoydip.',
+    link: 'https://www.facebook.com/gsridoydip',
     icon: Share2,
     accent: 'from-indigo-100 via-sky-50 to-white',
     tag: 'Social Media',
@@ -263,6 +264,28 @@ const workSamplePlaceholders = [
     tag: 'YouTube Channel',
   },
 ];
+
+const socialLinks = [
+  {
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/ridoy-chandro-sarkar-dip',
+    style: 'bg-sky-700 hover:bg-sky-600',
+  },
+  {
+    label: 'Instagram',
+    href: 'https://www.instagram.com/gsridoydip',
+    style: 'bg-pink-600 hover:bg-pink-500',
+  },
+  {
+    label: 'Facebook',
+    href: 'https://www.facebook.com/gsridoydip',
+    style: 'bg-blue-600 hover:bg-blue-500',
+  },
+];
+
+// Add only real reviews, with the person's permission. The section stays hidden while this list is empty.
+// Example format: { name: '...', role: '...', text: '...' },
+const reviews = [];
 
 export default function Home() {
   const {
@@ -738,37 +761,31 @@ export default function Home() {
           <div className="glass-card rounded-3xl p-8 sm:p-10 mb-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div>
               <p className="text-xs uppercase tracking-widest font-semibold text-indigo-600 mb-2">
-                Hire Me — Dip Creation
+                Hire Me — gsridoydip
               </p>
               <h2 className="text-3xl sm:text-4xl font-bold text-slate-950">
-                Freelance Profiles &amp;{' '}
+                Social Profiles &amp;{' '}
                 <span className="text-indigo-600">Work Samples</span>
               </h2>
               <p className="text-sm text-slate-600 mt-2 max-w-2xl">
                 Available for SEO, social media management, paid campaigns, and
-                creative design under the brand <strong>Dip Creation</strong>.
+                creative design under the brand <strong>gsridoydip</strong>.
               </p>
             </div>
 
             <div className="flex flex-wrap gap-3">
-              <a
-                href="https://www.fiverr.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white px-5 py-3 text-xs font-semibold shadow-sm transition-colors"
-              >
-                <span>Dip Creation on Fiverr</span>
-                <ExternalLink size={14} />
-              </a>
-              <a
-                href="https://www.upwork.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white px-5 py-3 text-xs font-semibold shadow-sm transition-colors"
-              >
-                <span>Dip Creation on Upwork</span>
-                <ExternalLink size={14} />
-              </a>
+              {socialLinks.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`inline-flex items-center gap-2 rounded-xl text-white px-5 py-3 text-xs font-semibold shadow-sm transition-colors ${social.style}`}
+                >
+                  <span>{social.label}</span>
+                  <ExternalLink size={14} />
+                </a>
+              ))}
             </div>
           </div>
 
@@ -806,15 +823,51 @@ export default function Home() {
                     <p className="text-sm text-slate-600 leading-relaxed">
                       {sample.desc}
                     </p>
-                    <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50/70 px-4 py-2.5 text-xs font-medium text-slate-500 text-center">
-                      Ready for image &amp; live link
-                    </div>
+                    {sample.link ? (
+                      <a
+                        href={sample.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="rounded-xl bg-indigo-600 hover:bg-indigo-500 px-4 py-2.5 text-xs font-semibold text-white text-center transition-colors"
+                      >
+                        Visit Page
+                      </a>
+                    ) : (
+                      <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50/70 px-4 py-2.5 text-xs font-medium text-slate-500 text-center">
+                        Ready for image &amp; live link
+                      </div>
+                    )}
                   </div>
                 </motion.article>
               );
             })}
           </div>
         </section>
+
+        {/* Reviews (shown only when real reviews exist) */}
+        {reviews.length > 0 && (
+          <section
+            id="reviews"
+            className="relative py-20 px-6 sm:px-8 max-w-7xl mx-auto"
+          >
+            <h2 className="text-3xl sm:text-4xl font-bold text-slate-950 text-center mb-12">
+              What People <span className="text-indigo-600">Say</span>
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {reviews.map((review) => (
+                <figure key={review.name} className="glass-card rounded-2xl p-6">
+                  <blockquote className="text-sm text-slate-600 leading-relaxed">
+                    {review.text}
+                  </blockquote>
+                  <figcaption className="mt-4">
+                    <p className="text-sm font-bold text-slate-950">{review.name}</p>
+                    <p className="text-xs text-indigo-600">{review.role}</p>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* 8. Contact */}
         <section
@@ -872,6 +925,21 @@ export default function Home() {
                     </div>
                     <span>linkedin.com/in/ridoy-chandro-sarkar-dip</span>
                   </a>
+
+                  {socialLinks.slice(1).map((social) => (
+                    <a
+                      key={social.label}
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-3 text-slate-700 hover:text-indigo-600 transition-colors"
+                    >
+                      <div className="h-9 w-9 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-600 flex items-center justify-center shrink-0">
+                        <Share2 size={16} />
+                      </div>
+                      <span>{social.label}: gsridoydip</span>
+                    </a>
+                  ))}
 
                   <div className="flex items-center gap-3 text-slate-700">
                     <div className="h-9 w-9 rounded-xl bg-slate-100 border border-slate-200 text-slate-600 flex items-center justify-center shrink-0">
