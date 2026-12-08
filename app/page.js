@@ -1,9 +1,9 @@
 'use client';
 
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
-import { motion, useScroll, useSpring, useReducedMotion } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useSpring, useReducedMotion } from 'framer-motion';
 import {
   Mail,
   Phone,
@@ -22,6 +22,9 @@ import {
   PlayCircle,
   Share2,
   Calendar,
+  Menu,
+  X,
+  ChevronUp,
 } from 'lucide-react';
 import BackgroundAnimation from '@/components/BackgroundAnimation';
 import AnimatedCounter from '@/components/AnimatedCounter';
@@ -237,32 +240,59 @@ const serviceGroups = [
   },
 ];
 
-const workSamplePlaceholders = [
+// Real work, no placeholders. Nothing here invents a link or an image.
+// To add real work images later, drop them in public/work/ and set
+// image: '/work/your-file.jpg' on the matching item — the card will
+// render the image automatically.
+const workSamples = [
   {
     title: 'Graphic Designs',
     subtitle: 'Brand & Social Media Visuals',
-    desc: 'Placeholder for graphic design showcase — add your portfolio images and case study link here.',
+    desc: 'Brand and social media visuals made in Canva — post designs, banners and campaign creatives that match the message, not just the colours.',
+    points: ['Social media posts & banners', 'Campaign creatives', 'Brand-consistent visuals'],
     icon: ImagePlus,
     accent: 'from-sky-100 via-indigo-50 to-white',
     tag: 'Design Showcase',
+    image: null,
+    cta: { label: 'Ask about design work', href: '#contact' },
   },
   {
     title: 'gsridoydip Facebook Page',
     subtitle: 'Social Media Presence & Content',
-    desc: 'Social media content and updates from gsridoydip.',
+    desc: 'Social media management and content — including managing the Manha Technical Training Center Facebook page during the RPL assessment.',
+    points: ['Page management', 'Content planning', 'Audience engagement'],
     link: 'https://www.facebook.com/gsridoydip',
     icon: Share2,
     accent: 'from-indigo-100 via-sky-50 to-white',
     tag: 'Social Media',
+    image: null,
+    cta: { label: 'Visit Page', href: 'https://www.facebook.com/gsridoydip', external: true },
   },
   {
     title: 'Animated Bangla Kids YouTube Channel',
     subtitle: 'YouTube SEO & Video Packaging',
-    desc: 'Placeholder for your animated Bangla kids YouTube channel — add channel banner and link here.',
+    desc: 'YouTube SEO and video packaging for an animated Bangla kids channel — titles, descriptions, tags and thumbnails built to be found and clicked.',
+    points: ['YouTube SEO & keywords', 'Titles & descriptions', 'Thumbnail & packaging'],
     icon: PlayCircle,
     accent: 'from-emerald-100 via-sky-50 to-white',
     tag: 'YouTube Channel',
+    image: null,
+    // No channel link published yet — link to contact instead of inventing one.
+    cta: { label: 'Ask about the channel', href: '#contact' },
   },
+];
+
+const marqueeSkills = [
+  'SEO',
+  'SEM',
+  'YouTube SEO',
+  'Google Ads',
+  'Meta Ads',
+  'Social Media Marketing',
+  'Campaign Planning',
+  'Content Writing',
+  'Fiverr & Upwork',
+  'Portfolio Coaching',
 ];
 
 const socialLinks = [
@@ -299,6 +329,15 @@ export default function Home() {
   } = useContactForm();
 
   const [imgError, setImgError] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [showBackToTop, setShowBackToTop] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setShowBackToTop(window.scrollY > 700);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const shouldReduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll();
@@ -319,7 +358,7 @@ export default function Home() {
         };
 
   return (
-    <div className="relative min-h-screen text-slate-900">
+    <div id="top" className="relative min-h-screen text-slate-900">
       {!shouldReduceMotion && (
         <motion.div
           className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-sky-500 via-indigo-600 to-emerald-500 origin-left z-50"
@@ -334,7 +373,7 @@ export default function Home() {
           className="glass-card rounded-2xl px-5 py-3 flex items-center justify-between gap-4"
         >
           <a
-            href="#"
+            href="#top"
             className="flex items-center gap-2.5 text-sm font-bold tracking-wider text-slate-900"
           >
             <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.7)]" />
@@ -374,15 +413,72 @@ export default function Home() {
             </a>
           </div>
 
-          <a
-            href="#contact"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 hover:bg-indigo-600 px-4 py-2 text-xs font-semibold text-white transition-colors"
-          >
-            <span>Contact Me</span>
-            <ArrowUpRight size={14} />
-          </a>
+          <div className="flex items-center gap-2">
+            <a
+              href="#contact"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-slate-900 hover:bg-indigo-600 px-4 py-2 text-xs font-semibold text-white transition-colors"
+            >
+              <span>Contact Me</span>
+              <ArrowUpRight size={14} />
+            </a>
+            <button
+              type="button"
+              onClick={() => setMenuOpen((v) => !v)}
+              aria-expanded={menuOpen}
+              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+              className="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white/85 text-slate-700"
+            >
+              {menuOpen ? <X size={18} /> : <Menu size={18} />}
+            </button>
+          </div>
         </nav>
+
+        <AnimatePresence>
+          {menuOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.2 }}
+              className="md:hidden glass-card rounded-2xl mt-2 px-5 py-4 flex flex-col gap-1 text-sm font-medium text-slate-700"
+            >
+              {[
+                ['About', '#about'],
+                ['Experience', '#experience'],
+                ['Certificates', '#certificates'],
+                ['Skills', '#services'],
+                ['Work', '#work'],
+                ['Contact', '#contact'],
+              ].map(([label, href]) => (
+                <a
+                  key={href}
+                  href={href}
+                  onClick={() => setMenuOpen(false)}
+                  className="rounded-lg px-3 py-2.5 hover:bg-indigo-50 hover:text-indigo-700 transition-colors"
+                >
+                  {label}
+                </a>
+              ))}
+            </motion.div>
+          )}
+        </AnimatePresence>
       </header>
+
+      {/* Back to top */}
+      <AnimatePresence>
+        {showBackToTop && (
+          <motion.a
+            href="#top"
+            aria-label="Back to top"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 12 }}
+            className="fixed bottom-20 right-4 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-slate-900 text-white shadow-lg transition hover:bg-indigo-600"
+          >
+            <ChevronUp size={20} />
+          </motion.a>
+        )}
+      </AnimatePresence>
 
       <main>
         {/* 1. Hero Section */}
@@ -400,7 +496,10 @@ export default function Home() {
               <span>gsridoydip</span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl xl:text-6xl font-bold tracking-tight leading-[1.08] text-slate-950">
+            <h1
+              aria-label="Ridoy Chandro Sarkar Dip"
+              className="text-4xl sm:text-5xl xl:text-6xl font-bold tracking-tight leading-[1.08] text-slate-950"
+            >
               Ridoy Chandro{' '}
               <span className="bg-gradient-to-r from-indigo-600 via-sky-600 to-emerald-600 bg-clip-text text-transparent">
                 Sarkar Dip
@@ -419,17 +518,24 @@ export default function Home() {
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <a
                 href="#work"
-                className="inline-flex items-center gap-2 bg-gradient-to-r from-indigo-600 to-sky-600 hover:from-indigo-500 hover:to-sky-500 text-white px-6 py-3.5 rounded-xl text-sm font-semibold shadow-lg shadow-indigo-500/25 transition-all"
+                className="inline-flex items-center gap-2 bg-gradient-to-r from-indigo-600 to-sky-600 hover:from-indigo-500 hover:to-sky-500 text-white px-6 py-3.5 rounded-xl text-sm font-semibold shadow-lg shadow-indigo-500/25 transition-all hover:-translate-y-0.5"
               >
                 <span>View My Work</span>
                 <ArrowUpRight size={16} />
               </a>
               <a
                 href="#contact"
-                className="inline-flex items-center gap-2 border border-slate-300 hover:border-indigo-400 bg-white/85 text-slate-800 hover:text-indigo-700 px-6 py-3.5 rounded-xl text-sm font-semibold shadow-sm transition-colors"
+                className="inline-flex items-center gap-2 border border-slate-300 hover:border-indigo-400 bg-white/85 text-slate-800 hover:text-indigo-700 px-6 py-3.5 rounded-xl text-sm font-semibold shadow-sm transition-colors hover:-translate-y-0.5"
               >
                 <span>Contact Me</span>
               </a>
+              <span className="inline-flex items-center gap-2 text-xs font-semibold text-emerald-700">
+                <span className="relative flex h-2.5 w-2.5">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
+                </span>
+                Available for training &amp; freelance projects
+              </span>
             </div>
           </motion.div>
 
@@ -554,6 +660,26 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Skills marquee */}
+        <div
+          aria-hidden="true"
+          className="marquee relative overflow-hidden border-y border-indigo-100 bg-white/70 py-3.5"
+        >
+          <div className="marquee-track flex w-max items-center gap-8 whitespace-nowrap">
+            {[...marqueeSkills, ...marqueeSkills].map((skill, i) => (
+              <span
+                key={`${skill}-${i}`}
+                className="flex items-center gap-8 text-xs font-bold uppercase tracking-widest text-indigo-700/80"
+              >
+                {skill}
+                <span className="text-sky-400">✦</span>
+              </span>
+            ))}
+          </div>
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-white to-transparent" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-white to-transparent" />
+        </div>
+
         {/* 2. About Me */}
         <section
           id="about"
@@ -599,7 +725,7 @@ export default function Home() {
               <motion.div
                 key={item.label}
                 {...scrollReveal(idx * 0.08)}
-                className="glass-card rounded-2xl p-6 text-center flex flex-col justify-between"
+                className="lift-card glass-card rounded-2xl p-6 text-center flex flex-col justify-between"
               >
                 <div className="text-4xl sm:text-5xl font-bold text-indigo-600 mb-2">
                   <AnimatedCounter target={item.target} suffix={item.suffix} />
@@ -684,7 +810,7 @@ export default function Home() {
               <motion.div
                 key={cert.title}
                 {...scrollReveal(idx * 0.05)}
-                className="glass-card rounded-2xl p-5 flex items-start gap-3.5"
+                className="lift-card glass-card rounded-2xl p-5 flex items-start gap-3.5"
               >
                 <div className="h-10 w-10 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-600 flex items-center justify-center shrink-0">
                   <Award size={18} />
@@ -725,7 +851,7 @@ export default function Home() {
                   <motion.div
                     key={group.title}
                     {...scrollReveal(idx * 0.08)}
-                    className="glass-card rounded-2xl p-6 sm:p-7"
+                    className="lift-card glass-card rounded-2xl p-6 sm:p-7"
                   >
                     <div className="flex items-center gap-3.5 mb-5">
                       <div className="h-11 w-11 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-600 flex items-center justify-center">
@@ -780,7 +906,7 @@ export default function Home() {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`inline-flex items-center gap-2 rounded-xl text-white px-5 py-3 text-xs font-semibold shadow-sm transition-colors ${social.style}`}
+                  className={`inline-flex items-center gap-2 rounded-xl text-white px-5 py-3 text-xs font-semibold shadow-sm transition-all hover:-translate-y-0.5 ${social.style}`}
                 >
                   <span>{social.label}</span>
                   <ExternalLink size={14} />
@@ -790,52 +916,83 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {workSamplePlaceholders.map((sample, idx) => {
+            {workSamples.map((sample, idx) => {
               const Icon = sample.icon;
+              const isExternal = sample.cta?.external;
               return (
                 <motion.article
                   key={sample.title}
                   {...scrollReveal(idx * 0.08)}
-                  className="glass-card rounded-2xl overflow-hidden flex flex-col"
+                  whileHover={shouldReduceMotion ? undefined : { y: -6 }}
+                  className="lift-card glass-card rounded-2xl overflow-hidden flex flex-col"
                 >
                   <div
-                    className={`h-44 bg-gradient-to-br ${sample.accent} border-b border-slate-200/70 p-6 flex flex-col justify-between`}
+                    className={`relative h-44 bg-gradient-to-br ${sample.accent} border-b border-slate-200/70 p-6 flex flex-col justify-between overflow-hidden`}
                   >
-                    <span className="self-start text-[10px] uppercase tracking-widest font-semibold text-indigo-700 bg-white/90 border border-indigo-200 px-2.5 py-1 rounded-full">
-                      {sample.tag}
-                    </span>
-                    <div className="flex items-center gap-3 text-slate-800">
-                      <div className="h-10 w-10 rounded-xl bg-white/90 border border-slate-200 flex items-center justify-center text-indigo-600 shadow-sm">
-                        <Icon size={18} />
-                      </div>
-                      <div>
-                        <h3 className="text-lg font-bold text-slate-950 leading-tight">
-                          {sample.title}
-                        </h3>
-                        <p className="text-xs text-slate-600">
-                          {sample.subtitle}
-                        </p>
-                      </div>
-                    </div>
+                    {sample.image ? (
+                      <Image
+                        src={sample.image}
+                        alt={sample.title}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        className="object-cover"
+                      />
+                    ) : (
+                      <>
+                        <div
+                          aria-hidden="true"
+                          className="absolute -right-6 -top-6 h-28 w-28 rounded-full bg-white/50 blur-2xl"
+                        />
+                        <span className="self-start text-[10px] uppercase tracking-widest font-semibold text-indigo-700 bg-white/90 border border-indigo-200 px-2.5 py-1 rounded-full">
+                          {sample.tag}
+                        </span>
+                        <div className="flex items-center gap-3 text-slate-800">
+                          <div className="h-10 w-10 rounded-xl bg-white/90 border border-slate-200 flex items-center justify-center text-indigo-600 shadow-sm">
+                            <Icon size={18} />
+                          </div>
+                          <div>
+                            <h3 className="text-lg font-bold text-slate-950 leading-tight">
+                              {sample.title}
+                            </h3>
+                            <p className="text-xs text-slate-600">
+                              {sample.subtitle}
+                            </p>
+                          </div>
+                        </div>
+                      </>
+                    )}
                   </div>
 
                   <div className="p-6 flex-1 flex flex-col justify-between gap-4">
-                    <p className="text-sm text-slate-600 leading-relaxed">
-                      {sample.desc}
-                    </p>
-                    {sample.link ? (
+                    <div>
+                      <p className="text-sm text-slate-600 leading-relaxed">
+                        {sample.desc}
+                      </p>
+                      {sample.points && (
+                        <ul className="mt-4 space-y-1.5">
+                          {sample.points.map((point) => (
+                            <li
+                              key={point}
+                              className="flex items-center gap-2 text-xs font-medium text-slate-700"
+                            >
+                              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 shrink-0" />
+                              {point}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                    {sample.cta && (
                       <a
-                        href={sample.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="rounded-xl bg-indigo-600 hover:bg-indigo-500 px-4 py-2.5 text-xs font-semibold text-white text-center transition-colors"
+                        href={sample.cta.href}
+                        {...(isExternal
+                          ? { target: '_blank', rel: 'noopener noreferrer' }
+                          : {})}
+                        className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 px-4 py-2.5 text-xs font-semibold text-white text-center transition-colors"
                       >
-                        Visit Page
+                        {sample.cta.label}
+                        {isExternal && <ExternalLink size={13} />}
                       </a>
-                    ) : (
-                      <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50/70 px-4 py-2.5 text-xs font-medium text-slate-500 text-center">
-                        Ready for image &amp; live link
-                      </div>
                     )}
                   </div>
                 </motion.article>
@@ -1113,12 +1270,31 @@ export default function Home() {
                   <p className="text-rose-600 font-medium text-sm">{message}</p>
                 )}
               </div>
+              <p className="mt-3 text-xs text-slate-500">
+                Prefer to chat directly?{' '}
+                <a
+                  href="https://wa.me/8801784973030"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-emerald-600 hover:underline"
+                >
+                  WhatsApp 01784973030
+                </a>{' '}
+                or email{' '}
+                <a
+                  href="mailto:ridoydip593@gmail.com"
+                  className="font-semibold text-indigo-600 hover:underline"
+                >
+                  ridoydip593@gmail.com
+                </a>
+                .
+              </p>
             </div>
           </div>
         </section>
       </main>
 
-      <footer className="border-t border-slate-200 py-8 px-6 text-center text-xs text-slate-500">
+      <footer className="border-t border-slate-200 py-8 pb-24 sm:pb-10 px-6 text-center text-xs text-slate-500">
         © {new Date().getFullYear()} Ridoy Chandro Sarkar Dip (gsridoydip).
         Kurigram, Bangladesh.
       </footer>

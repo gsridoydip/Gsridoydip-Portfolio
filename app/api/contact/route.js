@@ -1,5 +1,10 @@
 import { NextResponse } from 'next/server';
 
+// Contact form delivery via Resend.
+// IMPORTANT: set RESEND_API_KEY in Vercel (Project → Settings → Environment
+// Variables) and redeploy, or the form cannot send mail. When the key is
+// missing the visitor gets a clear message and is pointed at WhatsApp/email
+// instead of a silent failure.
 export async function POST(request) {
   try {
     const data = await request.json();
@@ -11,6 +16,24 @@ export async function POST(request) {
       return NextResponse.json(
         { message: 'Please fill in your name, email, and project details.' },
         { status: 400 }
+      );
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return NextResponse.json(
+        { message: 'Please enter a valid email address.' },
+        { status: 400 }
+      );
+    }
+
+    if (!process.env.RESEND_API_KEY) {
+      console.error('Contact form unavailable: RESEND_API_KEY is not set.');
+      return NextResponse.json(
+        {
+          message:
+            'The contact form is not set up yet. Please message me on WhatsApp (01784973030) or email ridoydip593@gmail.com instead.',
+        },
+        { status: 503 }
       );
     }
 
@@ -29,11 +52,26 @@ export async function POST(request) {
       }),
     });
 
-    if (!res.ok) throw new Error(await res.text());
+    if (!res.ok) {
+      console.error('Resend error:', await res.text());
+      return NextResponse.json(
+        {
+          message:
+            'Something went wrong sending your message. Please message me on WhatsApp (01784973030) or email ridoydip593@gmail.com instead.',
+        },
+        { status: 502 }
+      );
+    }
 
     return NextResponse.json({ message: 'Success! I will contact you soon.' });
   } catch (error) {
     console.error(error);
-    return NextResponse.json({ message: 'Error processing request' }, { status: 500 });
+    return NextResponse.json(
+      {
+        message:
+          'Something went wrong sending your message. Please message me on WhatsApp (01784973030) or email ridoydip593@gmail.com instead.',
+      },
+      { status: 500 }
+    );
   }
 }

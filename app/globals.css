@@ -25,6 +25,28 @@ body {
   overflow-x: hidden;
 }
 
+::selection {
+  background: rgba(79, 70, 229, 0.22);
+}
+
+/* Thin, subtle scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #eef2f7;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #6366f1, #0ea5e9);
+  border-radius: 8px;
+  border: 2px solid #eef2f7;
+}
+
+/* Anchor sections sit below the sticky glass nav instead of under it. */
+section[id] {
+  scroll-margin-top: 6.5rem;
+}
+
 .glass-card {
   background: rgba(255, 255, 255, 0.82);
   backdrop-filter: blur(14px);
@@ -36,6 +58,44 @@ body {
 .glass-card:hover {
   border-color: rgba(79, 70, 229, 0.35);
   box-shadow: 0 20px 40px -15px rgba(79, 70, 229, 0.14);
+}
+
+/* Lift-on-hover for interactive cards (motion handles the transform). */
+.lift-card {
+  will-change: transform;
+}
+.lift-card:hover {
+  border-color: rgba(79, 70, 229, 0.45);
+  box-shadow: 0 24px 48px -18px rgba(79, 70, 229, 0.22);
+}
+
+/* Skills marquee — pure CSS, paused when the user prefers reduced motion. */
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee-scroll 32s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* Subtle dotted texture for section backgrounds. */
+.dot-grid {
+  background-image: radial-gradient(rgba(99, 102, 241, 0.14) 1px, transparent 1px);
+  background-size: 22px 22px;
 }
 
 input:user-invalid,
