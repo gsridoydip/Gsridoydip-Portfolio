@@ -25,6 +25,8 @@ import {
   Menu,
   X,
   ChevronUp,
+  Star,
+  Quote,
 } from 'lucide-react';
 import BackgroundAnimation from '@/components/BackgroundAnimation';
 import AnimatedCounter from '@/components/AnimatedCounter';
@@ -295,6 +297,153 @@ const marqueeSkills = [
   'Portfolio Coaching',
 ];
 
+// ---------------------------------------------------------------------------
+// DEMO CONTENT — sample case studies and testimonials, clearly labelled DEMO
+// in the UI. Replace each item with a real, client-approved project/quote
+// before presenting it as real work. No real client names, photos or
+// results are used here, and no numbers are claimed as results.
+// ---------------------------------------------------------------------------
+const caseStudies = [
+  {
+    id: 'bangla-kids-animation',
+    title: 'Animated Bangla Kids Channel',
+    channel: 'Kids animation · Bangla + English audience',
+    niche: 'YouTube SEO & Video Packaging',
+    summary:
+      'A kids animation channel with good videos but almost no search traffic. The whole package — titles, descriptions, tags and thumbnails — was rebuilt so YouTube could actually find and recommend the videos.',
+    quote:
+      'The videos were good, but nobody could find them. After the titles and thumbnails were reworked, the channel finally started showing up in search.',
+    quoteBy: 'Demo Client — Animation Channel',
+    steps: [
+      {
+        title: 'Channel audit',
+        desc: 'Reviewed every video, title, description, tag and thumbnail, plus the channel layout and playlists, to find what was holding search back.',
+      },
+      {
+        title: 'Keyword research',
+        desc: 'Found the Bangla and English phrases parents actually search for, and checked what competing kids channels rank for.',
+      },
+      {
+        title: 'Titles & descriptions',
+        desc: 'Rewrote titles with the main keyword up front, and descriptions that explain the video in the first two lines.',
+      },
+      {
+        title: 'Tags & categories',
+        desc: 'Cleaned up tags — relevant, specific phrases first — and set the right category and language for every video.',
+      },
+      {
+        title: 'Thumbnail system',
+        desc: 'Built one simple thumbnail style: big readable text, one clear character, bright colours that stand out in search.',
+      },
+      {
+        title: 'Upload checklist & tracking',
+        desc: 'A repeatable checklist for every new upload, and a simple tracker for search ranking, click-through rate and watch time.',
+      },
+    ],
+    deliverables: ['Keyword list (Bangla + English)', 'Rewritten titles & descriptions', 'Thumbnail templates', 'Upload checklist'],
+    focusMetrics: ['Search ranking', 'Click-through rate', 'Watch time', 'Suggested-video traffic'],
+  },
+  {
+    id: 'home-workout-channel',
+    title: 'Home Workout Channel',
+    channel: 'Fitness · At-home workouts',
+    niche: 'YouTube SEO & Channel Growth',
+    summary:
+      'A home workout channel posting regularly but stuck at the same view count. The work focused on search-first video ideas and packaging that matched what people type into YouTube.',
+    quote:
+      'We were posting every week and nothing moved. The search-first video plan changed what we made — and what we made finally got found.',
+    quoteBy: 'Demo Client — Fitness Channel',
+    steps: [
+      {
+        title: 'Channel audit',
+        desc: 'Checked which videos already got search traffic, which titles were too vague, and where viewers dropped off.',
+      },
+      {
+        title: 'Search-first video plan',
+        desc: 'Planned videos around real searches — "10 minute abs at home", "full body dumbbell workout" — instead of guessing topics.',
+      },
+      {
+        title: 'Titles & thumbnails',
+        desc: 'Titles that promise one clear result, thumbnails that show the workout and the benefit in one glance.',
+      },
+      {
+        title: 'Descriptions & chapters',
+        desc: 'Keyword-rich descriptions, timestamps for every exercise, and links to related videos to keep viewers on the channel.',
+      },
+      {
+        title: 'Playlists & end screens',
+        desc: 'Grouped videos into playlists by goal — abs, full body, beginner — and added end screens that lead to the next workout.',
+      },
+      {
+        title: 'Tracking & adjusting',
+        desc: 'Reviewed search terms and click-through rate every week, and doubled down on the formats that worked.',
+      },
+    ],
+    deliverables: ['Search-first content plan', 'Title & thumbnail system', 'Playlist structure', 'Weekly tracking sheet'],
+    focusMetrics: ['Search traffic', 'Click-through rate', 'Average view duration', 'Subscriber growth'],
+  },
+  {
+    id: 'tutorial-education-channel',
+    title: 'Tutorial & Education Channel',
+    channel: 'Education · How-to tutorials',
+    niche: 'YouTube SEO & Search Ranking',
+    summary:
+      'A tutorial channel with clear, helpful videos that ranked on page two or three of search. The method was simple: match the video to the exact question people ask, then package it to win the click.',
+    quote:
+      'Our videos answered the question better than the ones ranking above us — they just were not packaged to win the click. Now they are.',
+    quoteBy: 'Demo Client — Education Channel',
+    steps: [
+      {
+        title: 'Channel audit',
+        desc: 'Listed every video, its search position, and the top-ranking competitor for its main keyword.',
+      },
+      {
+        title: 'Question research',
+        desc: 'Collected the exact questions viewers ask — from YouTube search suggestions, comments and forums.',
+      },
+      {
+        title: 'Titles that match the question',
+        desc: 'Rewrote titles to mirror the search phrase, so the video looks like the answer the viewer was looking for.',
+      },
+      {
+        title: 'Thumbnails that explain',
+        desc: 'One idea per thumbnail: the result, the tool, or the before-and-after — readable at a glance.',
+      },
+      {
+        title: 'Descriptions, tags & chapters',
+        desc: 'Full keyword coverage in descriptions and tags, with chapters so viewers can jump to the part they need.',
+      },
+      {
+        title: 'Tracking & adjusting',
+        desc: 'Watched ranking, click-through rate and retention per video, and updated the weakest titles and thumbnails first.',
+      },
+    ],
+    deliverables: ['Keyword & question list', 'Rewritten titles & descriptions', 'Thumbnail guidelines', 'Ranking tracker'],
+    focusMetrics: ['Search ranking', 'Click-through rate', 'Audience retention', 'Watch time'],
+  },
+];
+
+const demoTestimonials = [
+  {
+    name: 'Demo Client',
+    role: 'Kids Animation Channel',
+    text: 'The videos were good, but nobody could find them. After the titles and thumbnails were reworked, the channel finally started showing up in search.',
+    caseStudyId: 'bangla-kids-animation',
+  },
+  {
+    name: 'Demo Client',
+    role: 'Home Workout Channel',
+    text: 'We were posting every week and nothing moved. The search-first video plan changed what we made — and what we made finally got found.',
+    caseStudyId: 'home-workout-channel',
+  },
+  {
+    name: 'Demo Client',
+    role: 'Tutorial & Education Channel',
+    text: 'Our videos answered the question better than the ones ranking above us — they just were not packaged to win the click. Now they are.',
+    caseStudyId: 'tutorial-education-channel',
+  },
+];
+
 const socialLinks = [
   {
     label: 'LinkedIn',
@@ -331,6 +480,7 @@ export default function Home() {
   const [imgError, setImgError] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const [selectedCaseStudy, setSelectedCaseStudy] = useState(null);
 
   useEffect(() => {
     const onScroll = () => setShowBackToTop(window.scrollY > 700);
@@ -338,6 +488,19 @@ export default function Home() {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  useEffect(() => {
+    if (!selectedCaseStudy) return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setSelectedCaseStudy(null);
+    };
+    document.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
+    };
+  }, [selectedCaseStudy]);
 
   const shouldReduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll();
@@ -406,6 +569,12 @@ export default function Home() {
               Work
             </a>
             <a
+              href="#case-studies"
+              className="hover:text-indigo-600 transition-colors"
+            >
+              Case Studies
+            </a>
+            <a
               href="#contact"
               className="hover:text-indigo-600 transition-colors"
             >
@@ -448,6 +617,7 @@ export default function Home() {
                 ['Certificates', '#certificates'],
                 ['Skills', '#services'],
                 ['Work', '#work'],
+                ['Case Studies', '#case-studies'],
                 ['Contact', '#contact'],
               ].map(([label, href]) => (
                 <a
@@ -1000,6 +1170,265 @@ export default function Home() {
             })}
           </div>
         </section>
+
+        {/* 7b. Case Studies + Testimonials (demo content) */}
+        <section
+          id="case-studies"
+          className="relative py-20 px-6 sm:px-8 max-w-7xl mx-auto"
+        >
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <p className="text-xs uppercase tracking-widest font-semibold text-indigo-600 mb-2">
+              YouTube SEO — Case Studies
+            </p>
+            <h2 className="text-3xl sm:text-4xl font-bold text-slate-950">
+              How the <span className="text-indigo-600">Work Gets Done</span>
+            </h2>
+            <p className="text-sm text-slate-600 mt-3 leading-relaxed">
+              Sample case studies showing the full YouTube SEO method, step by
+              step. These are demo examples — replace them with real,
+              client-approved projects.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
+            {caseStudies.map((study, idx) => (
+              <motion.article
+                key={study.id}
+                {...scrollReveal(idx * 0.08)}
+                whileHover={shouldReduceMotion ? undefined : { y: -6 }}
+                className="lift-card glass-card rounded-2xl overflow-hidden flex flex-col"
+              >
+                <div className="h-36 bg-gradient-to-br from-indigo-100 via-sky-50 to-emerald-50 border-b border-slate-200/70 p-6 flex flex-col justify-between">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[10px] uppercase tracking-widest font-semibold text-indigo-700 bg-white/90 border border-indigo-200 px-2.5 py-1 rounded-full">
+                      {study.niche}
+                    </span>
+                    <span className="text-[10px] uppercase tracking-widest font-bold text-amber-700 bg-amber-100 border border-amber-200 px-2.5 py-1 rounded-full">
+                      Demo
+                    </span>
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-bold text-slate-950 leading-tight">
+                      {study.title}
+                    </h3>
+                    <p className="text-xs text-slate-600 mt-1">
+                      {study.channel}
+                    </p>
+                  </div>
+                </div>
+                <div className="p-6 flex-1 flex flex-col justify-between gap-4">
+                  <p className="text-sm text-slate-600 leading-relaxed">
+                    {study.summary}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedCaseStudy(study)}
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 px-4 py-2.5 text-xs font-semibold text-white transition-colors"
+                  >
+                    View Case Study
+                    <ArrowUpRight size={14} />
+                  </button>
+                </div>
+              </motion.article>
+            ))}
+          </div>
+
+          <div className="text-center mb-10">
+            <p className="text-xs uppercase tracking-widest font-semibold text-indigo-600 mb-2">
+              What Clients Say
+            </p>
+            <h3 className="text-2xl sm:text-3xl font-bold text-slate-950">
+              Client <span className="text-indigo-600">Testimonials</span>
+            </h3>
+            <p className="text-sm text-slate-600 mt-2">
+              Sample testimonials — replace with real client quotes once
+              approved.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {demoTestimonials.map((t, idx) => {
+              const study = caseStudies.find((s) => s.id === t.caseStudyId);
+              return (
+                <motion.figure
+                  key={t.role}
+                  {...scrollReveal(idx * 0.08)}
+                  className="lift-card glass-card rounded-2xl p-6 flex flex-col gap-4"
+                >
+                  <div className="flex items-center justify-between">
+                    <div
+                      className="flex gap-0.5 text-amber-400"
+                      aria-label="5 out of 5 stars"
+                    >
+                      {[0, 1, 2, 3, 4].map((i) => (
+                        <Star key={i} size={15} fill="currentColor" />
+                      ))}
+                    </div>
+                    <span className="text-[10px] uppercase tracking-widest font-bold text-amber-700 bg-amber-100 border border-amber-200 px-2.5 py-1 rounded-full">
+                      Demo
+                    </span>
+                  </div>
+                  <Quote size={22} className="text-indigo-200" />
+                  <blockquote className="text-sm text-slate-600 leading-relaxed flex-1">
+                    {t.text}
+                  </blockquote>
+                  <figcaption>
+                    <p className="text-sm font-bold text-slate-950">{t.name}</p>
+                    <p className="text-xs text-indigo-600">{t.role}</p>
+                  </figcaption>
+                  {study && (
+                    <button
+                      type="button"
+                      onClick={() => setSelectedCaseStudy(study)}
+                      className="self-start text-xs font-semibold text-indigo-600 hover:text-indigo-500 inline-flex items-center gap-1"
+                    >
+                      View Case Study
+                      <ArrowUpRight size={13} />
+                    </button>
+                  )}
+                </motion.figure>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Case Study modal */}
+        <AnimatePresence>
+          {selectedCaseStudy && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center p-4"
+              role="dialog"
+              aria-modal="true"
+              aria-label={`${selectedCaseStudy.title} case study`}
+            >
+              <button
+                type="button"
+                aria-label="Close case study"
+                onClick={() => setSelectedCaseStudy(null)}
+                className="absolute inset-0 bg-slate-950/60 backdrop-blur-sm"
+              />
+              <motion.div
+                initial={{ opacity: 0, y: 32, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 32, scale: 0.98 }}
+                transition={{ duration: 0.25, ease: 'easeOut' }}
+                className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-3xl bg-white shadow-2xl"
+              >
+                <div className="sticky top-0 bg-white/95 backdrop-blur border-b border-slate-100 px-6 sm:px-8 py-5 flex items-start justify-between gap-4">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2 mb-2">
+                      <span className="text-[10px] uppercase tracking-widest font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-1 rounded-full">
+                        {selectedCaseStudy.niche}
+                      </span>
+                      <span className="text-[10px] uppercase tracking-widest font-bold text-amber-700 bg-amber-100 border border-amber-200 px-2.5 py-1 rounded-full">
+                        Demo
+                      </span>
+                    </div>
+                    <h3 className="text-xl sm:text-2xl font-bold text-slate-950">
+                      {selectedCaseStudy.title}
+                    </h3>
+                    <p className="text-xs text-slate-500 mt-1">
+                      {selectedCaseStudy.channel}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedCaseStudy(null)}
+                    aria-label="Close case study"
+                    className="shrink-0 inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                  >
+                    <X size={18} />
+                  </button>
+                </div>
+
+                <div className="px-6 sm:px-8 py-6 space-y-7">
+                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                    {selectedCaseStudy.summary}
+                  </p>
+
+                  <div>
+                    <h4 className="text-sm font-bold uppercase tracking-widest text-slate-900 mb-4">
+                      The Method — Step by Step
+                    </h4>
+                    <ol className="space-y-4">
+                      {selectedCaseStudy.steps.map((step, i) => (
+                        <li key={step.title} className="flex gap-3.5">
+                          <span className="shrink-0 h-7 w-7 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center">
+                            {i + 1}
+                          </span>
+                          <div>
+                            <p className="text-sm font-bold text-slate-950">
+                              {step.title}
+                            </p>
+                            <p className="text-sm text-slate-600 leading-relaxed mt-0.5">
+                              {step.desc}
+                            </p>
+                          </div>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div className="rounded-2xl bg-indigo-50/70 border border-indigo-100 p-5">
+                      <h4 className="text-xs font-bold uppercase tracking-widest text-indigo-700 mb-3">
+                        What You Get
+                      </h4>
+                      <ul className="space-y-2">
+                        {selectedCaseStudy.deliverables.map((d) => (
+                          <li
+                            key={d}
+                            className="flex items-center gap-2 text-sm text-slate-700"
+                          >
+                            <span className="h-1.5 w-1.5 rounded-full bg-indigo-500 shrink-0" />
+                            {d}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div className="rounded-2xl bg-emerald-50/70 border border-emerald-100 p-5">
+                      <h4 className="text-xs font-bold uppercase tracking-widest text-emerald-700 mb-3">
+                        What We Track
+                      </h4>
+                      <ul className="space-y-2">
+                        {selectedCaseStudy.focusMetrics.map((m) => (
+                          <li
+                            key={m}
+                            className="flex items-center gap-2 text-sm text-slate-700"
+                          >
+                            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 shrink-0" />
+                            {m}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+
+                  <blockquote className="rounded-2xl bg-slate-50 border border-slate-200 p-5">
+                    <p className="text-sm text-slate-600 leading-relaxed italic">
+                      “{selectedCaseStudy.quote}”
+                    </p>
+                    <p className="text-xs font-semibold text-slate-900 mt-3">
+                      — {selectedCaseStudy.quoteBy} (Demo)
+                    </p>
+                  </blockquote>
+
+                  <a
+                    href="#contact"
+                    onClick={() => setSelectedCaseStudy(null)}
+                    className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-sky-600 text-white px-5 py-3 text-sm font-semibold shadow-lg shadow-indigo-500/25"
+                  >
+                    Start a project like this
+                    <ArrowUpRight size={16} />
+                  </a>
+                </div>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         {/* Reviews (shown only when real reviews exist) */}
         {reviews.length > 0 && (
