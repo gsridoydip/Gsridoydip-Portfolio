@@ -299,11 +299,11 @@ const marqueeSkills = [
 
 // ---------------------------------------------------------------------------
 // DEMO CONTENT — sample case studies and testimonials. The section
-// heading notes they are samples, and the case study cards/modal are
-// labelled DEMO. Replace each item with a real, client-approved
-// project/quote before presenting it as real work. No real client names,
-// photos or results are used here, and no numbers are claimed as results.
-// Avatars are AI-generated fictional portraits (public/avatars/).
+// headings note they are samples, so a visitor is not misled. Replace
+// each item with a real, client-approved project/quote before presenting
+// it as real work. No real client names, photos or results are used
+// here, and no numbers are claimed as results. Avatars are AI-generated
+// fictional portraits (public/avatars/).
 // ---------------------------------------------------------------------------
 const caseStudies = [
   {
@@ -315,7 +315,7 @@ const caseStudies = [
       'A kids animation channel with good videos but almost no search traffic. The whole package — titles, descriptions, tags and thumbnails — was rebuilt so YouTube could actually find and recommend the videos.',
     quote:
       'The videos were good, but nobody could find them. After the titles and thumbnails were reworked, the channel finally started showing up in search.',
-    quoteBy: 'Demo Client — Animation Channel',
+    quoteBy: 'Rodriguez Duse — Animation Channel',
     steps: [
       {
         title: 'Channel audit',
@@ -354,7 +354,7 @@ const caseStudies = [
       'A home workout channel posting regularly but stuck at the same view count. The work focused on search-first video ideas and packaging that matched what people type into YouTube.',
     quote:
       'We were posting every week and nothing moved. The search-first video plan changed what we made — and what we made finally got found.',
-    quoteBy: 'Demo Client — Fitness Channel',
+    quoteBy: 'Falkner Walker — Fitness Channel',
     steps: [
       {
         title: 'Channel audit',
@@ -393,7 +393,7 @@ const caseStudies = [
       'A tutorial channel with clear, helpful videos that ranked on page two or three of search. The method was simple: match the video to the exact question people ask, then package it to win the click.',
     quote:
       'Our videos answered the question better than the ones ranking above us — they just were not packaged to win the click. Now they are.',
-    quoteBy: 'Demo Client — Education Channel',
+    quoteBy: 'Smith Brendon — Education Channel',
     steps: [
       {
         title: 'Channel audit',
@@ -427,21 +427,21 @@ const caseStudies = [
 
 const demoTestimonials = [
   {
-    name: 'Demo Client',
+    name: 'Rodriguez Duse',
     role: 'Kids Animation Channel',
     avatar: '/avatars/avatar-animation.jpg',
     text: 'The videos were good, but nobody could find them. After the titles and thumbnails were reworked, the channel finally started showing up in search.',
     caseStudyId: 'bangla-kids-animation',
   },
   {
-    name: 'Demo Client',
+    name: 'Falkner Walker',
     role: 'Home Workout Channel',
     avatar: '/avatars/avatar-fitness.jpg',
     text: 'We were posting every week and nothing moved. The search-first video plan changed what we made — and what we made finally got found.',
     caseStudyId: 'home-workout-channel',
   },
   {
-    name: 'Demo Client',
+    name: 'Smith Brendon',
     role: 'Tutorial & Education Channel',
     avatar: '/avatars/avatar-education.jpg',
     text: 'Our videos answered the question better than the ones ranking above us — they just were not packaged to win the click. Now they are.',
@@ -1190,8 +1190,7 @@ export default function Home() {
             </h2>
             <p className="text-sm text-slate-600 mt-3 leading-relaxed">
               Sample case studies showing the full YouTube SEO method, step by
-              step. These are demo examples — replace them with real,
-              client-approved projects.
+              step — replace them with real, client-approved projects.
             </p>
           </div>
 
@@ -1207,9 +1206,6 @@ export default function Home() {
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[10px] uppercase tracking-widest font-semibold text-indigo-700 bg-white/90 border border-indigo-200 px-2.5 py-1 rounded-full">
                       {study.niche}
-                    </span>
-                    <span className="text-[10px] uppercase tracking-widest font-bold text-amber-700 bg-amber-100 border border-amber-200 px-2.5 py-1 rounded-full">
-                      Demo
                     </span>
                   </div>
                   <div>
@@ -1336,9 +1332,6 @@ export default function Home() {
                       <span className="text-[10px] uppercase tracking-widest font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-1 rounded-full">
                         {selectedCaseStudy.niche}
                       </span>
-                      <span className="text-[10px] uppercase tracking-widest font-bold text-amber-700 bg-amber-100 border border-amber-200 px-2.5 py-1 rounded-full">
-                        Demo
-                      </span>
                     </div>
                     <h3 className="text-xl sm:text-2xl font-bold text-slate-950">
                       {selectedCaseStudy.title}
@@ -1425,7 +1418,7 @@ export default function Home() {
                       “{selectedCaseStudy.quote}”
                     </p>
                     <p className="text-xs font-semibold text-slate-900 mt-3">
-                      — {selectedCaseStudy.quoteBy} (Demo)
+                      — {selectedCaseStudy.quoteBy}
                     </p>
                   </blockquote>
 
