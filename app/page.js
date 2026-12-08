@@ -298,10 +298,12 @@ const marqueeSkills = [
 ];
 
 // ---------------------------------------------------------------------------
-// DEMO CONTENT — sample case studies and testimonials, clearly labelled DEMO
-// in the UI. Replace each item with a real, client-approved project/quote
-// before presenting it as real work. No real client names, photos or
-// results are used here, and no numbers are claimed as results.
+// DEMO CONTENT — sample case studies and testimonials. The section
+// heading notes they are samples, and the case study cards/modal are
+// labelled DEMO. Replace each item with a real, client-approved
+// project/quote before presenting it as real work. No real client names,
+// photos or results are used here, and no numbers are claimed as results.
+// Avatars are AI-generated fictional portraits (public/avatars/).
 // ---------------------------------------------------------------------------
 const caseStudies = [
   {
@@ -427,18 +429,21 @@ const demoTestimonials = [
   {
     name: 'Demo Client',
     role: 'Kids Animation Channel',
+    avatar: '/avatars/avatar-animation.jpg',
     text: 'The videos were good, but nobody could find them. After the titles and thumbnails were reworked, the channel finally started showing up in search.',
     caseStudyId: 'bangla-kids-animation',
   },
   {
     name: 'Demo Client',
     role: 'Home Workout Channel',
+    avatar: '/avatars/avatar-fitness.jpg',
     text: 'We were posting every week and nothing moved. The search-first video plan changed what we made — and what we made finally got found.',
     caseStudyId: 'home-workout-channel',
   },
   {
     name: 'Demo Client',
     role: 'Tutorial & Education Channel',
+    avatar: '/avatars/avatar-education.jpg',
     text: 'Our videos answered the question better than the ones ranking above us — they just were not packaged to win the click. Now they are.',
     caseStudyId: 'tutorial-education-channel',
   },
@@ -1264,17 +1269,25 @@ export default function Home() {
                         <Star key={i} size={15} fill="currentColor" />
                       ))}
                     </div>
-                    <span className="text-[10px] uppercase tracking-widest font-bold text-amber-700 bg-amber-100 border border-amber-200 px-2.5 py-1 rounded-full">
-                      Demo
-                    </span>
                   </div>
                   <Quote size={22} className="text-indigo-200" />
                   <blockquote className="text-sm text-slate-600 leading-relaxed flex-1">
                     {t.text}
                   </blockquote>
-                  <figcaption>
-                    <p className="text-sm font-bold text-slate-950">{t.name}</p>
-                    <p className="text-xs text-indigo-600">{t.role}</p>
+                  <figcaption className="flex items-center gap-3">
+                    <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full ring-2 ring-indigo-100">
+                      <Image
+                        src={t.avatar}
+                        alt={`${t.role} — sample client photo (AI-generated)`}
+                        fill
+                        sizes="44px"
+                        className="object-cover"
+                      />
+                    </div>
+                    <div>
+                      <p className="text-sm font-bold text-slate-950">{t.name}</p>
+                      <p className="text-xs text-indigo-600">{t.role}</p>
+                    </div>
                   </figcaption>
                   {study && (
                     <button
